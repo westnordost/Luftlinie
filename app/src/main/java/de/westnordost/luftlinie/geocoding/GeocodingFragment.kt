@@ -71,7 +71,19 @@ class GeocodingFragment : Fragment(R.layout.fragment_geocoding) {
         if (location != null) {
             mainModel.destinationLocation.value = location
         } else {
-            model.search(text)
+            val parts = text.split(",");
+            if(parts.size == 2 && parts[0].trim().isNotEmpty() && parts[1].trim().isNotEmpty()){
+                val lat = parts[0].trim().toDoubleOrNull()
+                val lon = parts[1].trim().toDoubleOrNull()
+                if (lat != null && lon != null) {
+                    mainModel.destinationLocation.value = Location(null as String?).apply {
+                        latitude = lat
+                        longitude = lon
+                    }
+                }
+            }else{
+                model.search(text)
+            }
         }
     }
 
